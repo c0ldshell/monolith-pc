@@ -17,12 +17,14 @@ function parsePageFromHash() {
   const hash = (window.location.hash || '').replace(/^#/, '');
   if (hash.startsWith('/configurator')) return 'configurator';
   if (hash.startsWith('/builds')) return 'builds';
+  if (hash.startsWith('/about')) return 'about';
   return 'landing';
 }
 
 function pageToHash(page) {
   if (page === 'configurator') return '#/configurator';
   if (page === 'builds') return '#/builds';
+  if (page === 'about') return '#/about';
   return '#/';
 }
 

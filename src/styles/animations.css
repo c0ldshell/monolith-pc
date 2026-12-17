@@ -1,0 +1,357 @@
+/* ============================================================
+   MONOLITH Motion System — Precision Hardware & Telemetry Motion
+   Tactile, responsive, refined — zero flashy neon clutter.
+   ============================================================ */
+
+/* Page route entrance */
+.page-transition {
+  animation: pageEnter 380ms var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll reveal primitives */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal-delay='1'] { transition-delay: 70ms; }
+[data-reveal-delay='2'] { transition-delay: 140ms; }
+[data-reveal-delay='3'] { transition-delay: 210ms; }
+[data-reveal-delay='4'] { transition-delay: 280ms; }
+[data-reveal-delay='5'] { transition-delay: 350ms; }
+[data-reveal-delay='6'] { transition-delay: 420ms; }
+
+/* Hero staggered choreography */
+.hero-stagger-1 { animation: heroRise 560ms var(--ease-out) 40ms both; }
+.hero-stagger-2 { animation: heroRise 560ms var(--ease-out) 130ms both; }
+.hero-stagger-3 { animation: heroRise 560ms var(--ease-out) 220ms both; }
+.hero-stagger-4 { animation: heroRise 560ms var(--ease-out) 310ms both; }
+.hero-stage-anim { animation: heroStageIn 760ms var(--ease-out) 120ms both; }
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Gentle telemetry floating tags */
+.telemetry-float-a {
+  animation: floatGentleA 6.4s ease-in-out infinite;
+}
+
+.telemetry-float-b {
+  animation: floatGentleB 7.6s ease-in-out infinite;
+}
+
+@keyframes floatGentleA {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes floatGentleB {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+
+/* Subtle live telemetry pulse dot */
+.live-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-signal);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.live-pulse-dot--ok {
+  background-color: var(--status-ok);
+}
+
+.live-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0;
+  animation: pulseRing 2.6s var(--ease-out) infinite;
+}
+
+.live-pulse-dot { color: var(--accent-signal); }
+.live-pulse-dot--ok { color: var(--status-ok); }
+
+@keyframes pulseRing {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Brushed-titanium specular sheen sweep on interactive cards */
+.sheen-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.045) 48%,
+    rgba(255, 255, 255, 0.015) 58%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  transition: left 680ms var(--ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sheen-card:hover::before {
+  left: 145%;
+}
+
+/* Button micro-interactions */
+.btn svg {
+  transition: transform 200ms var(--ease-out);
+}
+
+.btn-primary:hover:not(:disabled) svg.arrow-shift {
+  transform: translateX(4px);
+}
+
+/* Header cart badge pop */
+.cart-bump {
+  animation: cartBump 380ms var(--ease-out);
+}
+
+@keyframes cartBump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.09); border-color: var(--accent-signal); }
+  100% { transform: scale(1); }
+}
+
+/* Animated Hero Pillar SVGs */
+.airflow-line {
+  stroke-dasharray: 42 18;
+  animation: airflowMove 3.2s linear infinite;
+}
+
+.airflow-line--fast {
+  stroke-dasharray: 32 14;
+  animation: airflowMove 2.2s linear infinite;
+}
+
+@keyframes airflowMove {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+
+.scope-wave {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 0;
+  animation: scopeTrace 3.6s ease-in-out infinite;
+}
+
+@keyframes scopeTrace {
+  0% { stroke-dashoffset: 140; opacity: 0.45; }
+  45%, 70% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -140; opacity: 0.45; }
+}
+
+.fps-pillar-bar {
+  transform-origin: bottom;
+  animation: barBreathe 2.8s ease-in-out infinite;
+}
+
+.fps-pillar-bar:nth-child(2) { animation-delay: 140ms; }
+.fps-pillar-bar:nth-child(3) { animation-delay: 280ms; }
+.fps-pillar-bar:nth-child(4) { animation-delay: 420ms; }
+.fps-pillar-bar:nth-child(5) { animation-delay: 560ms; }
+
+@keyframes barBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.86); }
+}
+
+/* Scroll Cue ("Листай ниже") */
+.scroll-cue-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 28px;
+}
+
+.scroll-cue-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.scroll-cue-btn:hover {
+  color: var(--text-primary);
+  transform: translateY(2px);
+}
+
+.scroll-cue-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-cue-track {
+  position: relative;
+  width: 2px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.scroll-cue-drop {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 2px;
+  height: 14px;
+  background: linear-gradient(180deg, transparent 0%, var(--accent-signal) 100%);
+  border-radius: 99px;
+  animation: scrollDrop 1.85s var(--ease-out) infinite;
+}
+
+.scroll-cue-chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -4px;
+  color: var(--accent-signal);
+}
+
+.scroll-cue-chevrons svg:first-child {
+  animation: chevronBounce 1.85s ease-in-out infinite;
+}
+
+.scroll-cue-chevrons svg:last-child {
+  margin-top: -10px;
+  opacity: 0.5;
+  animation: chevronBounce 1.85s ease-in-out 180ms infinite;
+}
+
+@keyframes scrollDrop {
+  0% { top: -14px; opacity: 0; }
+  25% { opacity: 1; }
+  85% { top: 36px; opacity: 1; }
+  100% { top: 38px; opacity: 0; }
+}
+
+@keyframes chevronBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+/* Configurator part row entrance */
+.part-card-enter {
+  animation: partCardIn 320ms var(--ease-out) both;
+}
+
+@keyframes partCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Conflict micro-shake */
+.compat-shake {
+  animation: conflictShake 420ms var(--ease-out);
+}
+
+@keyframes conflictShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+
+/* Modal spring pop */
+.modal-pop {
+  animation: modalPop 260ms var(--ease-out) both;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

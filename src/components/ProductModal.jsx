@@ -49,7 +49,7 @@ export function ProductModal({ system, onClose, onAddToCart, onConfigure }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="product-modal" id="product-modal">
+      <div className="product-modal modal-pop" id="product-modal">
         <button
           type="button"
           id="product-modal-close"

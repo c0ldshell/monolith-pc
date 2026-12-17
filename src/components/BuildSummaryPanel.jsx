@@ -13,6 +13,7 @@ import { CATEGORY_STEPS } from '../data/components.js';
 import { STUDIO_IMAGES } from '../assets/images/index.js';
 import { estimateFps } from '../engine/fpsEstimator.js';
 import { FpsTelemetry } from './FpsTelemetry.jsx';
+import { AnimatedNumber } from './AnimatedNumber.jsx';
 import { formatRub, buildSpecClipboardText } from '../utils/format.js';
 
 const PSU_SEGMENTS = 30;
@@ -74,14 +75,18 @@ export function BuildSummaryPanel({
     <aside className="summary-panel" id="build-summary-panel">
       {/* Studio Preview */}
       <div className="summary-preview">
-        <img src={caseImage} alt={caseName} />
+        <img key={caseImage} src={caseImage} alt={caseName} className="page-transition" />
         <div className="summary-preview-label mono">{caseName}</div>
       </div>
 
       <div className="summary-body">
         {/* Compatibility Status Banner */}
         {compat.status === 'error' && (
-          <div className="compat-banner compat-banner--error" id="compat-status-banner">
+          <div
+            key={`err-${compat.issues.length}`}
+            className="compat-banner compat-banner--error compat-shake"
+            id="compat-status-banner"
+          >
             <div className="compat-banner-head">
               <AlertOctagon size={16} />
               <span>КОНФЛИКТ СОВМЕСТИМОСТИ ({compat.issues.length})</span>
@@ -133,7 +138,8 @@ export function BuildSummaryPanel({
         <div className="psu-meter-block">
           <div className="psu-meter-head mono">
             <span>
-              БП: {compat.estimatedWattage} / {compat.psuWattage || '—'} ВТ
+              БП: <AnimatedNumber value={compat.estimatedWattage} duration={320} /> /{' '}
+              {compat.psuWattage || '—'} ВТ
             </span>
           </div>
           <div
@@ -148,6 +154,7 @@ export function BuildSummaryPanel({
               <span
                 key={idx}
                 className={`psu-seg ${idx < filledSegments ? 'is-filled' : ''}`}
+                style={{ transitionDelay: `${idx * 10}ms` }}
               />
             ))}
           </div>
@@ -202,9 +209,13 @@ export function BuildSummaryPanel({
         {/* Price & Primary CTA */}
         <div className="summary-total-row">
           <span className="summary-total-label mono">ИТОГО:</span>
-          <span className="summary-total-price mono" id="configurator-total-price">
-            {formatRub(compat.totalPrice)}
-          </span>
+          <AnimatedNumber
+            id="configurator-total-price"
+            className="summary-total-price mono"
+            value={compat.totalPrice}
+            duration={360}
+            formatter={formatRub}
+          />
         </div>
 
         <button
@@ -215,7 +226,7 @@ export function BuildSummaryPanel({
           onClick={onAddToCart}
         >
           ДОБАВИТЬ СБОРКУ В КОРЗИНУ
-          <ArrowRight size={17} />
+          <ArrowRight size={17} className="arrow-shift" />
         </button>
 
         <button

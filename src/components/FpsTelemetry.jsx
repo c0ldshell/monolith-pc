@@ -1,4 +1,5 @@
 import { RESOLUTIONS, estimateFps } from '../engine/fpsEstimator.js';
+import { AnimatedNumber } from './AnimatedNumber.jsx';
 import './FpsTelemetry.css';
 
 export function FpsTelemetry({
@@ -39,7 +40,9 @@ export function FpsTelemetry({
             <div key={game.id} className="fps-game-row">
               <div className="fps-game-meta">
                 <span className="fps-game-name">{game.name}</span>
-                <span className="fps-game-val mono">{game.fps} FPS</span>
+                <span className="fps-game-val mono">
+                  <AnimatedNumber value={game.fps} duration={340} /> FPS
+                </span>
               </div>
               <div className="fps-bar-track" aria-hidden="true">
                 <div

@@ -28,14 +28,14 @@ export function PrebuiltsPage() {
   }, [selectedSeries, sortBy]);
 
   return (
-    <div className="prebuilts-page">
+    <div className="prebuilts-page page-transition">
       <div className="container">
         {/* Page Header + Series Filters ONLY + Price Sort */}
         <div className="prebuilts-header">
           <div>
             <h1 className="prebuilts-title">ГОТОВЫЕ СБОРКИ</h1>
             <p className="prebuilts-sub">
-              В наличии · 24ч стресс-тест · Готовы к отправке
+              В наличии ({visibleSystems.length}) · 24ч стресс-тест · Готовы к отправке
             </p>
           </div>
 
@@ -78,10 +78,15 @@ export function PrebuiltsPage() {
           </div>
         </div>
 
-        {/* 6 Prebuilt Cards Grid */}
+        {/* Prebuilt Cards Grid */}
         <div className="prebuilts-grid" id="prebuilts-grid">
-          {visibleSystems.map((system) => (
-            <article key={system.id} id={`prebuilt-${system.id}`} className="prebuilt-card">
+          {visibleSystems.map((system, idx) => (
+            <article
+              key={`${selectedSeries}-${sortBy}-${system.id}`}
+              id={`prebuilt-${system.id}`}
+              className="prebuilt-card sheen-card part-card-enter"
+              style={{ animationDelay: `${Math.min(idx, 8) * 45}ms` }}
+            >
               <div className="prebuilt-card-top">
                 <div>
                   <h2 className="prebuilt-name brand-font">{system.name}</h2>
