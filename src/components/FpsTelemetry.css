@@ -1,0 +1,88 @@
+.fps-telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fps-res-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.fps-res-tab {
+  height: 32px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.fps-res-tab:hover:not(.is-active) {
+  color: var(--text-primary);
+}
+
+.fps-res-tab.is-active {
+  background-color: var(--accent-signal);
+  color: #FFFFFF;
+}
+
+.fps-empty {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.fps-games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.fps-game-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fps-game-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fps-game-name {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.fps-game-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fps-bar-track {
+  height: 5px;
+  width: 100%;
+  border-radius: 99px;
+  background-color: #20242D;
+  overflow: hidden;
+}
+
+.fps-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background-color: var(--accent-signal);
+  transition: width 280ms var(--ease-out);
+}

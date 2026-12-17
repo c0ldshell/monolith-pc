@@ -1,0 +1,60 @@
+:root {
+  /* Core dark surfaces — Stealth Performance */
+  --bg-canvas: #0B0C0F;
+  --bg-surface: #13151A;
+  --bg-surface-elevated: #1B1E25;
+  --bg-surface-hover: #22262F;
+  --bg-inset: #0E1014;
+
+  /* Text hierarchy */
+  --text-primary: #F2F3F5;
+  --text-secondary: #949BA4;
+  --text-muted: #636973;
+
+  /* Single crisp accent + functional telemetry statuses */
+  --accent-signal: #FF4D00;
+  --accent-signal-hover: #FF6321;
+  --accent-signal-soft: rgba(255, 77, 0, 0.14);
+  --accent-signal-border: rgba(255, 77, 0, 0.38);
+
+  --status-ok: #1FA971;
+  --status-ok-soft: rgba(31, 169, 113, 0.13);
+  --status-ok-border: rgba(31, 169, 113, 0.32);
+
+  --status-warn: #E59400;
+  --status-warn-soft: rgba(229, 148, 0, 0.14);
+  --status-warn-border: rgba(229, 148, 0, 0.35);
+
+  --status-error: #F04438;
+  --status-error-soft: rgba(240, 68, 56, 0.13);
+  --status-error-border: rgba(240, 68, 56, 0.36);
+
+  /* Technical hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.20);
+
+  /* Typography */
+  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: 'Space Grotesk', 'Onest', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Radius */
+  --container-max: 1320px;
+  --header-height: 72px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Depth & Elevation */
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.78);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}
