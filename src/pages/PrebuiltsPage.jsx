@@ -33,7 +33,7 @@ export function PrebuiltsPage() {
         {/* Page Header + Series Filters ONLY + Price Sort */}
         <div className="prebuilts-header">
           <div>
-            <h1 className="prebuilts-title">ГОТОВЫЕ СБОРКИ</h1>
+            <h1 className="prebuilts-title">Готовые сборки</h1>
             <p className="prebuilts-sub">
               В наличии ({visibleSystems.length}) · 24ч стресс-тест · Готовы к отправке
             </p>

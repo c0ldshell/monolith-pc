@@ -90,7 +90,7 @@ export function ConfiguratorPage() {
         {/* Top Bar: Title + Quick Presets */}
         <div className="config-header">
           <div>
-            <h1 className="config-title">КОНФИГУРАТОР ПК</h1>
+            <h1 className="config-title">Конфигуратор ПК</h1>
           </div>
 
           <div className="config-presets" aria-label="Быстрые пресеты">

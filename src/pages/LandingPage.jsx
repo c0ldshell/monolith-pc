@@ -90,9 +90,11 @@ export function LandingPage() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1 className="hero-title hero-stagger-1">
-              МОЩНОСТЬ
-              <br />
-              БЕЗ КОМПРОМИССОВ
+              Мощность.
+              <span className="hero-title-muted">
+                <br />
+                Без компромиссов.
+              </span>
             </h1>
             <p className="hero-subtitle hero-stagger-2">
               Кастомные игровые станции премиального уровня. Экстремальная

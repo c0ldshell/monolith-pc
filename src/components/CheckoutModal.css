@@ -2,8 +2,9 @@
   position: fixed;
   inset: 0;
   z-index: 1100;
-  background-color: rgba(5, 6, 8, 0.78);
-  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,33 +20,33 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-modal), var(--rim-highlight);
 }
 
 .checkout-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 24px 26px 18px;
+  padding: 26px 28px 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .checkout-kicker {
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--accent-signal);
   margin-bottom: 4px;
 }
 
 .checkout-title {
   margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .checkout-body {
-  padding: 22px 26px 26px;
+  padding: 24px 28px 28px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -74,19 +75,21 @@
 }
 
 .form-group input {
-  height: 42px;
-  padding: 0 13px;
+  height: 44px;
+  padding: 0 14px;
   background-color: var(--bg-inset);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--text-primary);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .form-group input:focus {
   outline: none;
   border-color: var(--accent-signal);
+  background-color: #101013;
 }
 
 .form-group input::placeholder {
@@ -96,15 +99,19 @@
 .segmented-choice {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
 }
 
 .segmented-choice button {
-  height: 42px;
+  height: 38px;
   padding: 0 12px;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  border: 1px solid transparent;
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 500;
@@ -116,9 +123,10 @@
 }
 
 .segmented-choice button.is-active {
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--accent-signal);
+  background-color: #2A2A2E;
+  border-color: rgba(255, 255, 255, 0.14);
   color: var(--text-primary);
+  box-shadow: var(--rim-highlight);
 }
 
 .pickup-address-card {

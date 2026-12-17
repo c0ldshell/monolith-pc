@@ -89,9 +89,11 @@ export function AboutPage() {
               О НАС · MONOLITH SYSTEMS LAB
             </div>
             <h1 className="about-title hero-stagger-2">
-              МЫ СОБИРАЕМ КОМПЬЮТЕРЫ
-              <br />
-              КАК ТОЧНЫЕ ПРИБОРЫ
+              Собираем компьютеры
+              <span className="hero-title-muted">
+                <br />
+                как точные приборы.
+              </span>
             </h1>
             <p className="about-lead hero-stagger-3">
               MONOLITH родился из усталости от шумных коробок с кислотной подсветкой и
