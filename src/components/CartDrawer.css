@@ -2,38 +2,41 @@
   position: fixed;
   inset: 0;
   z-index: 1050;
-  background-color: rgba(5, 6, 8, 0.72);
-  backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.68);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
   display: flex;
   justify-content: flex-end;
-  animation: fadeIn 180ms var(--ease-out);
+  animation: fadeIn 200ms var(--ease-out);
 }
 
 .cart-drawer {
   width: 100%;
-  max-width: 470px;
+  max-width: 460px;
   height: 100vh;
-  background-color: var(--bg-surface);
-  border-left: 1px solid var(--border-default);
+  background-color: rgba(20, 20, 22, 0.94);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border-left: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-drawer);
   display: flex;
   flex-direction: column;
-  animation: slideInRight 240ms var(--ease-out);
+  animation: slideInRight 280ms var(--ease-spring);
 }
 
 .cart-drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 24px;
+  padding: 22px 26px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .cart-drawer-title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -44,9 +47,10 @@
 }
 
 .drawer-close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.07);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -56,7 +60,7 @@
 }
 
 .drawer-close-btn:hover {
-  background-color: var(--bg-surface-elevated);
+  background-color: rgba(255, 255, 255, 0.14);
   color: var(--text-primary);
 }
 
@@ -71,11 +75,12 @@
 }
 
 .cart-empty-icon {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--rim-highlight);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -85,7 +90,9 @@
 
 .cart-empty h3 {
   margin: 0 0 8px;
-  font-size: 18px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .cart-empty p {
@@ -106,10 +113,10 @@
 .cart-items-list {
   flex: 1;
   overflow-y: auto;
-  padding: 18px 24px;
+  padding: 20px 26px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .cart-item {
@@ -134,9 +141,9 @@
 }
 
 .cart-item-name {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
@@ -161,7 +168,7 @@
   flex-direction: column;
   gap: 3px;
   font-size: 12px;
-  color: #3DD696;
+  color: #4CE073;
 }
 
 .cart-custom-parts-wrap {
@@ -198,7 +205,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--accent-signal);
 }
@@ -208,9 +215,9 @@
 }
 
 .cart-item-thumb {
-  width: 82px;
+  width: 84px;
   height: 68px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
@@ -235,14 +242,15 @@
 .cart-qty-control {
   display: inline-flex;
   align-items: center;
-  background-color: var(--bg-surface-elevated);
+  background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   height: 32px;
+  padding: 0 3px;
 }
 
 .qty-btn {
-  width: 30px;
+  width: 28px;
   height: 100%;
   display: inline-flex;
   align-items: center;
@@ -256,7 +264,7 @@
 }
 
 .qty-val {
-  min-width: 26px;
+  min-width: 24px;
   text-align: center;
   font-size: 13px;
   font-weight: 600;
@@ -264,7 +272,7 @@
 
 .cart-item-price {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -278,7 +286,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   transition: color var(--duration-fast) var(--ease-out);
 }
@@ -292,8 +300,8 @@
 }
 
 .cart-drawer-footer {
-  padding: 18px 24px 22px;
-  background-color: var(--bg-surface-elevated);
+  padding: 20px 26px 24px;
+  background-color: rgba(29, 29, 31, 0.72);
   border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -310,9 +318,9 @@
   flex: 1;
   min-width: 0;
   height: 38px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-inset);
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 0, 0, 0.45);
   border: 1px solid var(--border-default);
   font-size: 12px;
   text-transform: uppercase;
@@ -325,11 +333,11 @@
 
 .promo-applied-pill {
   height: 38px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
   background-color: var(--status-ok-soft);
   border: 1px solid var(--status-ok-border);
-  color: #3DD696;
+  color: #4CE073;
   font-size: 12px;
   font-weight: 600;
   display: inline-flex;
@@ -348,12 +356,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text-secondary);
 }
 
 .cart-total-row--discount {
-  color: #3DD696;
+  color: #4CE073;
 }
 
 .cart-total-grand {
@@ -364,27 +372,23 @@
   align-items: center;
   justify-content: space-between;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .cart-total-grand .mono {
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .cart-assurance {
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes slideInRight {

@@ -1,4 +1,6 @@
+import { MapPin, Clock, Phone } from 'lucide-react';
 import { useStore } from '../context/StoreContext.jsx';
+import { STORE_INFO } from '../data/storeInfo.js';
 import './Footer.css';
 
 export function Footer() {
@@ -28,21 +30,33 @@ export function Footer() {
             <button type="button" onClick={() => navigate('builds')}>
               Готовые сборки
             </button>
+            <button type="button" onClick={() => navigate('about')}>
+              О нас и шоурум
+            </button>
           </div>
         </div>
 
         <div className="footer-meta-col">
-          <div className="footer-col-title mono">СТАНДАРТ СБОРКИ</div>
-          <ul className="footer-specs mono">
-            <li>24Ч СТРЕСС-ТЕСТ · ПАСПОРТ СИСТЕМЫ</li>
-            <li>26 ДБ ПОД НАГРУЗКОЙ · КРИВЫЕ ВЕНТИЛЯТОРОВ</li>
-            <li>МОСКВА · ДОСТАВКА ПО ВСЕЙ РФ</li>
+          <div className="footer-col-title mono">ШОУРУМ И ЛАБОРАТОРИЯ</div>
+          <ul className="footer-address-list" id="footer-store-address">
+            <li>
+              <MapPin size={14} className="footer-addr-icon" />
+              <span>{STORE_INFO.addressFull}</span>
+            </li>
+            <li>
+              <Clock size={14} className="footer-addr-icon" />
+              <span>{STORE_INFO.hours} · {STORE_INFO.metro}</span>
+            </li>
+            <li className="mono">
+              <Phone size={14} className="footer-addr-icon" />
+              <span>{STORE_INFO.phone} · {STORE_INFO.email}</span>
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="container footer-bottom">
-        <span className="mono">© 2026 MONOLITH SYSTEMS. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span>
+        <span className="mono">© 2026 {STORE_INFO.brand}. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span>
         <span className="mono">ПРОМОКОД НА ПЕРВЫЙ ЗАКАЗ: MONOLITH5</span>
       </div>
     </footer>

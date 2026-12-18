@@ -2,8 +2,9 @@
   position: fixed;
   inset: 0;
   z-index: 1100;
-  background-color: rgba(5, 6, 8, 0.78);
-  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,33 +20,33 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-modal), var(--rim-highlight);
 }
 
 .checkout-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 24px 26px 18px;
+  padding: 26px 28px 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .checkout-kicker {
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--accent-signal);
   margin-bottom: 4px;
 }
 
 .checkout-title {
   margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .checkout-body {
-  padding: 22px 26px 26px;
+  padding: 24px 28px 28px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -74,19 +75,21 @@
 }
 
 .form-group input {
-  height: 42px;
-  padding: 0 13px;
+  height: 44px;
+  padding: 0 14px;
   background-color: var(--bg-inset);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--text-primary);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .form-group input:focus {
   outline: none;
   border-color: var(--accent-signal);
+  background-color: #101013;
 }
 
 .form-group input::placeholder {
@@ -96,15 +99,19 @@
 .segmented-choice {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
 }
 
 .segmented-choice button {
-  height: 42px;
+  height: 38px;
   padding: 0 12px;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  border: 1px solid transparent;
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 500;
@@ -116,9 +123,39 @@
 }
 
 .segmented-choice button.is-active {
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--accent-signal);
+  background-color: #2A2A2E;
+  border-color: rgba(255, 255, 255, 0.14);
   color: var(--text-primary);
+  box-shadow: var(--rim-highlight);
+}
+
+.pickup-address-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-inset);
+  border: 1px solid var(--accent-signal-border);
+  animation: partCardIn 240ms var(--ease-out);
+}
+
+.pickup-pin {
+  color: var(--accent-signal);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pickup-address-card strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.pickup-address-card span {
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 
 .checkout-summary-box {
@@ -169,33 +206,208 @@
   font-size: 13px;
 }
 
+/* ==================================================
+   ORIGINAL CHECKOUT BOOT / TELEMETRY ANIMATION
+   ================================================== */
+.checkout-boot {
+  padding: 32px 26px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.boot-visual {
+  width: 176px;
+  height: 176px;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle at 50% 45%, #1A1E28 0%, #0E1014 75%);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.boot-chassis-svg {
+  width: 164px;
+  height: 164px;
+}
+
+.boot-draw-frame {
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  animation: drawStroke 900ms var(--ease-out) forwards;
+}
+
+.boot-draw-inner {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: drawStroke 700ms var(--ease-out) 260ms forwards;
+}
+
+.boot-draw-gpu {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: drawStroke 700ms var(--ease-out) 420ms forwards;
+}
+
+.boot-node-pulse {
+  transform-origin: 88px 74px;
+  animation: cpuBootPulse 950ms ease-in-out infinite;
+}
+
+.boot-scan-beam {
+  animation: scanSweep 1.35s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 77, 0, 0.7));
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cpuBootPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(0px); opacity: 0.3; }
+  50% { transform: translateY(118px); opacity: 1; }
+  100% { transform: translateY(0px); opacity: 0.3; }
+}
+
+.boot-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background-color: #20242D;
+  overflow: hidden;
+}
+
+.boot-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background-color: var(--accent-signal);
+  transition: width 520ms var(--ease-out);
+}
+
+.boot-checklist {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 14px 16px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.boot-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  transition: color 240ms var(--ease-out);
+}
+
+.boot-check-row.is-current {
+  color: var(--text-primary);
+}
+
+.boot-check-row.is-done {
+  color: #3DD696;
+}
+
+.boot-code {
+  color: var(--accent-signal);
+  font-weight: 700;
+}
+
+.boot-text {
+  flex: 1;
+}
+
+.boot-state {
+  font-weight: 700;
+}
+
+/* ==================================================
+   CONFIRMED STAGE ANIMATION
+   ================================================== */
 .checkout-success {
   padding: 30px 26px 26px;
   text-align: center;
+  animation: pageEnter 360ms var(--ease-out) both;
 }
 
-.checkout-success-icon {
-  width: 64px;
-  height: 64px;
+.checkout-check-stage {
+  position: relative;
+  width: 78px;
+  height: 78px;
   margin: 0 auto 14px;
-  border-radius: 50%;
-  background-color: var(--status-ok-soft);
-  border: 1px solid var(--status-ok-border);
-  color: #3DD696;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.check-shockwave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--status-ok);
+  opacity: 0;
+  animation: shockwaveOut 900ms var(--ease-out) 120ms both;
+}
+
+@keyframes shockwaveOut {
+  0% { transform: scale(0.7); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.checkout-success-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--status-ok-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-draw-svg {
+  width: 56px;
+  height: 56px;
+}
+
+.check-circle-path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: drawStroke 520ms var(--ease-out) forwards;
+}
+
+.check-tick-path {
+  stroke-dasharray: 45;
+  stroke-dashoffset: 45;
+  animation: drawStroke 420ms var(--ease-out) 260ms forwards;
+}
+
 .checkout-order-id {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-default);
-  font-size: 12px;
+  border: 1px solid var(--accent-signal-border);
+  font-size: 12.5px;
+  font-weight: 700;
   color: var(--accent-signal);
   margin-bottom: 10px;
+  animation: heroRise 420ms var(--ease-out) 180ms both;
 }
 
 .checkout-success h3 {
@@ -228,11 +440,19 @@
   gap: 12px;
 }
 
+.pipeline-reveal-1 { animation: heroRise 420ms var(--ease-out) 200ms both; }
+.pipeline-reveal-2 { animation: heroRise 420ms var(--ease-out) 320ms both; }
+.pipeline-reveal-3 { animation: heroRise 420ms var(--ease-out) 440ms both; }
+
 .pipeline-step .mono {
   font-size: 12px;
   font-weight: 700;
   color: var(--accent-signal);
   padding-top: 2px;
+}
+
+.pipeline-step > div {
+  flex: 1;
 }
 
 .pipeline-step strong {
@@ -246,6 +466,12 @@
   color: var(--text-secondary);
 }
 
+.pipeline-ok {
+  color: #3DD696;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 600px) {
   .checkout-form-grid,
   .segmented-choice {
@@ -253,7 +479,8 @@
   }
 
   .checkout-header,
-  .checkout-body {
+  .checkout-body,
+  .checkout-boot {
     padding-left: 18px;
     padding-right: 18px;
   }

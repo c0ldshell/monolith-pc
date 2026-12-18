@@ -6,6 +6,7 @@ import { CheckoutModal } from './components/CheckoutModal.jsx';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { ConfiguratorPage } from './pages/ConfiguratorPage.jsx';
 import { PrebuiltsPage } from './pages/PrebuiltsPage.jsx';
+import { AboutPage } from './pages/AboutPage.jsx';
 
 function ToastStack() {
   const { toasts } = useStore();
@@ -36,6 +37,7 @@ function AppShell() {
         {page === 'landing' && <LandingPage />}
         {page === 'configurator' && <ConfiguratorPage />}
         {page === 'builds' && <PrebuiltsPage />}
+        {page === 'about' && <AboutPage />}
       </main>
       <Footer />
       <CartDrawer />

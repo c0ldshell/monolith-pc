@@ -85,12 +85,12 @@ export function ConfiguratorPage() {
   };
 
   return (
-    <div className="configurator-page">
+    <div className="configurator-page page-transition">
       <div className="container">
         {/* Top Bar: Title + Quick Presets */}
         <div className="config-header">
           <div>
-            <h1 className="config-title">КОНФИГУРАТОР ПК</h1>
+            <h1 className="config-title">Конфигуратор ПК</h1>
           </div>
 
           <div className="config-presets" aria-label="Быстрые пресеты">
@@ -194,7 +194,7 @@ export function ConfiguratorPage() {
                 {currentStepMeta.label}
               </h2>
               <span className="step-count mono">
-                Показано: {stepItems.length}
+                Показано: {stepItems.length} из {(COMPONENTS[activeStep] || []).length}
               </span>
             </div>
 
@@ -215,18 +215,19 @@ export function ConfiguratorPage() {
                   </button>
                 </div>
               ) : (
-                stepItems.map(({ item, check }) => {
+                stepItems.map(({ item, check }, idx) => {
                   const isSelected = build[activeStep] === item.id;
 
                   return (
                     <div
-                      key={item.id}
+                      key={`${activeStep}-${item.id}`}
                       id={`part-${item.id}`}
                       role="button"
                       tabIndex={0}
-                      className={`part-card ${isSelected ? 'is-selected' : ''} ${
+                      className={`part-card sheen-card part-card-enter ${isSelected ? 'is-selected' : ''} ${
                         !check.compatible ? 'is-incompatible' : ''
                       }`}
+                      style={{ animationDelay: `${Math.min(idx, 7) * 32}ms` }}
                       onClick={() => selectComponent(activeStep, item.id)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {

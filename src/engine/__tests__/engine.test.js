@@ -4,7 +4,11 @@ import {
   checkCandidateCompatibility,
 } from '../compatibility.js';
 import { estimateFps } from '../fpsEstimator.js';
-import { CONFIGURATOR_PRESETS, getComponentById } from '../../data/components.js';
+import {
+  COMPONENTS,
+  CONFIGURATOR_PRESETS,
+  getComponentById,
+} from '../../data/components.js';
 import { PREBUILT_SYSTEMS } from '../../data/prebuilts.js';
 
 const BASE_VALID_BUILD = {
@@ -19,6 +23,14 @@ const BASE_VALID_BUILD = {
 };
 
 describe('MONOLITH Compatibility Engine', () => {
+  it('provides an expanded catalog of 70+ components and budget prebuilt options', () => {
+    const totalParts = Object.values(COMPONENTS).reduce((sum, arr) => sum + arr.length, 0);
+    expect(totalParts).toBeGreaterThanOrEqual(70);
+    expect(PREBUILT_SYSTEMS.length).toBeGreaterThanOrEqual(9);
+    expect(PREBUILT_SYSTEMS.some((s) => s.price < 100000)).toBe(true);
+    expect(PREBUILT_SYSTEMS.some((s) => s.price >= 100000 && s.price <= 150000)).toBe(true);
+  });
+
   it('validates all configurator presets and prebuilt systems with zero conflicts', () => {
     for (const preset of CONFIGURATOR_PRESETS) {
       const res = evaluateCompatibility(preset.parts);

@@ -1,5 +1,5 @@
 .configurator-page {
-  padding: 36px 0 24px;
+  padding: 40px 0 24px;
 }
 
 .config-header {
@@ -8,14 +8,14 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 18px;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .config-title {
   margin: 0;
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
 .config-presets {
@@ -27,8 +27,8 @@
 
 .preset-pill {
   height: 36px;
-  padding: 0 14px;
-  border-radius: var(--radius-md);
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
@@ -42,14 +42,15 @@
 
 .preset-pill:hover {
   color: var(--text-primary);
-  border-color: var(--border-strong);
+  border-color: var(--border-default);
   background-color: var(--bg-surface-elevated);
 }
 
 .preset-pill.is-active {
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--accent-signal);
+  background-color: #2A2A2E;
+  border-color: rgba(255, 255, 255, 0.24);
   color: var(--text-primary);
+  box-shadow: var(--rim-highlight);
 }
 
 .preset-pill--reset {
@@ -58,53 +59,43 @@
 
 .config-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
+  grid-template-columns: minmax(0, 1fr) 392px;
   gap: 28px;
   align-items: start;
 }
 
-/* 8-step horizontal rail */
+/* Apple-style segmented 8-step dock */
 .steps-rail {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  padding: 5px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  box-shadow: var(--rim-highlight);
 }
 
 .step-tab {
   position: relative;
-  padding: 13px 10px 14px;
+  padding: 11px 10px 12px;
   text-align: left;
-  border-right: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   background-color: transparent;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.step-tab:last-child {
-  border-right: none;
-}
-
 .step-tab:hover {
-  background-color: var(--bg-surface-elevated);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .step-tab.is-active {
-  background-color: var(--bg-surface-elevated);
-}
-
-.step-tab.is-active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background-color: var(--accent-signal);
+  background-color: #26262A;
+  box-shadow: var(--rim-highlight), 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .step-tab-top {
@@ -120,7 +111,7 @@
 
 .step-tab.is-active .step-num {
   color: var(--accent-signal);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .step-label {
@@ -151,7 +142,7 @@
   background-color: var(--status-error);
 }
 
-/* Toolbar: toggle + search */
+/* Toolbar: iOS switch + Apple pill search */
 .config-toolbar {
   margin-top: 20px;
   display: flex;
@@ -172,8 +163,8 @@
   align-items: center;
   gap: 10px;
   height: 40px;
-  padding: 0 14px 0 10px;
-  border-radius: var(--radius-md);
+  padding: 0 16px 0 10px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   font-size: 13px;
@@ -183,14 +174,14 @@
 }
 
 .compat-toggle-btn:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-default);
 }
 
 .toggle-track {
-  width: 34px;
-  height: 20px;
+  width: 38px;
+  height: 22px;
   border-radius: 99px;
-  background-color: #2A2F3A;
+  background-color: #39393D;
   padding: 2px;
   display: flex;
   align-items: center;
@@ -202,16 +193,17 @@
 }
 
 .toggle-thumb {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background-color: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
   transform: translateX(0);
-  transition: transform var(--duration-fast) var(--ease-out);
+  transition: transform 200ms var(--ease-spring);
 }
 
 .compat-toggle-btn.is-on .toggle-thumb {
-  transform: translateX(14px);
+  transform: translateX(16px);
 }
 
 .hidden-count {
@@ -228,7 +220,7 @@
 
 .search-icon {
   position: absolute;
-  left: 13px;
+  left: 15px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-muted);
@@ -238,13 +230,14 @@
 .config-search input {
   width: 100%;
   height: 40px;
-  padding: 0 14px 0 38px;
-  border-radius: var(--radius-md);
+  padding: 0 16px 0 40px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   font-size: 13.5px;
   color: var(--text-primary);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .config-search input::placeholder {
@@ -254,10 +247,11 @@
 .config-search input:focus {
   outline: none;
   border-color: var(--border-strong);
+  background-color: var(--bg-surface-elevated);
 }
 
 .step-heading-row {
-  margin: 22px 0 12px;
+  margin: 24px 0 14px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -265,9 +259,9 @@
 
 .step-heading {
   margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .step-heading-idx {
@@ -281,7 +275,7 @@
   color: var(--text-muted);
 }
 
-/* Part Cards */
+/* Apple Configure-Your-Mac Style Option Rows */
 .parts-list {
   display: flex;
   flex-direction: column;
@@ -289,7 +283,7 @@
 }
 
 .parts-empty {
-  padding: 40px 24px;
+  padding: 44px 24px;
   text-align: center;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -301,13 +295,15 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 18px 20px;
+  padding: 20px 22px;
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: var(--rim-highlight);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .part-card:hover {
@@ -317,17 +313,18 @@
 
 .part-card.is-selected {
   background-color: var(--bg-surface-elevated);
-  border-color: var(--border-strong);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .part-card.is-incompatible {
-  border-color: rgba(240, 68, 56, 0.28);
+  border-color: rgba(255, 69, 58, 0.28);
 }
 
 .part-thumb {
   width: 72px;
   height: 54px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background-color: var(--bg-inset);
   border: 1px solid var(--border-subtle);
   display: flex;
@@ -362,8 +359,8 @@
 
 .part-name {
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -384,10 +381,10 @@
   display: inline-flex;
   align-items: flex-start;
   gap: 6px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
   background-color: var(--status-error-soft);
-  color: #FF8C84;
+  color: #FF827B;
   font-size: 12px;
   line-height: 1.4;
 }
@@ -406,12 +403,12 @@
 }
 
 .part-price {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 17.5px;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
-/* Sticky Telemetry Summary Panel */
+/* Sticky Telemetry Summary Panel — Apple Pro Card */
 .config-sidebar {
   position: sticky;
   top: calc(var(--header-height) + 20px);
@@ -422,7 +419,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), var(--rim-highlight);
 }
 
 .summary-preview {
@@ -441,25 +438,26 @@
 
 .summary-preview-label {
   position: absolute;
-  left: 12px;
-  bottom: 10px;
-  padding: 4px 9px;
-  border-radius: var(--radius-xs);
-  background-color: rgba(11, 12, 15, 0.82);
+  left: 14px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-glass-strong);
+  backdrop-filter: saturate(180%) blur(16px);
   border: 1px solid var(--border-subtle);
   font-size: 11px;
   color: var(--text-secondary);
 }
 
 .summary-body {
-  padding: 18px 20px 20px;
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
 .compat-banner {
-  padding: 10px 13px;
+  padding: 10px 14px;
   border-radius: var(--radius-md);
   font-size: 12px;
 }
@@ -471,30 +469,30 @@
   gap: 8px;
   font-family: var(--font-mono);
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .compat-banner--ok {
   background-color: var(--status-ok-soft);
   border: 1px solid var(--status-ok-border);
-  color: #3DD696;
+  color: #4CE073;
 }
 
 .compat-banner--warn {
   background-color: var(--status-warn-soft);
   border: 1px solid var(--status-warn-border);
-  color: #F7B844;
+  color: #FFB340;
 }
 
 .compat-banner--error {
   background-color: var(--status-error-soft);
   border: 1px solid var(--status-error-border);
-  color: #FF786E;
+  color: #FF6961;
 }
 
 .compat-banner--idle {
   background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
 
@@ -519,7 +517,7 @@
 }
 
 .psu-meter-head {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: 0.02em;
@@ -533,13 +531,13 @@
 }
 
 .psu-seg {
-  border-radius: 1.5px;
-  background-color: #232732;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.08);
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .psu-segments--ok .psu-seg.is-filled {
-  background-color: #9DA4B0;
+  background-color: #B4B4BC;
 }
 
 .psu-segments--warning .psu-seg.is-filled {
@@ -556,11 +554,11 @@
 }
 
 .psu-meter-caption--warning {
-  color: #F7B844;
+  color: #FFB340;
 }
 
 .psu-meter-caption--error {
-  color: #FF786E;
+  color: #FF6961;
 }
 
 /* Spec drawer inside panel */
@@ -598,7 +596,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 4px 6px;
+  padding: 5px 8px;
   border-radius: var(--radius-xs);
   font-size: 11.5px;
   text-align: left;
@@ -606,7 +604,7 @@
 }
 
 .summary-spec-row:hover {
-  background-color: var(--bg-surface-elevated);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .summary-spec-cat {
@@ -634,7 +632,7 @@
 }
 
 .summary-total-label {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-secondary);
   letter-spacing: 0.04em;
 }
@@ -645,9 +643,14 @@
   color: var(--text-primary);
 }
 
+.config-main,
+.config-sidebar {
+  min-width: 0;
+}
+
 @media (max-width: 1080px) {
   .config-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .config-sidebar {
@@ -657,11 +660,16 @@
 
 @media (max-width: 820px) {
   .steps-rail {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .step-tab {
-    border-bottom: 1px solid var(--border-subtle);
+    min-width: 0;
+    padding: 9px 7px 10px;
+  }
+
+  .step-label {
+    font-size: 11.5px;
   }
 }
 
@@ -669,7 +677,7 @@
   .part-card {
     flex-wrap: wrap;
     gap: 12px;
-    padding: 15px;
+    padding: 16px;
   }
 
   .part-right {
@@ -682,6 +690,8 @@
   }
 
   .config-search {
+    flex: 1 0 100%;
+    min-width: 0;
     max-width: none;
     width: 100%;
   }

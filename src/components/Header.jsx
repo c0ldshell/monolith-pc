@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext.jsx';
 import './Header.css';
@@ -7,11 +7,24 @@ const NAV_ITEMS = [
   { id: 'landing', label: 'Главная' },
   { id: 'configurator', label: 'Конфигуратор' },
   { id: 'builds', label: 'Готовые сборки' },
+  { id: 'about', label: 'О нас' },
 ];
 
 export function Header() {
   const { page, navigate, cartStats, setIsCartOpen } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartBump, setCartBump] = useState(false);
+  const prevCountRef = useRef(cartStats.count);
+
+  useEffect(() => {
+    if (cartStats.count > prevCountRef.current) {
+      setCartBump(true);
+      const t = window.setTimeout(() => setCartBump(false), 400);
+      prevCountRef.current = cartStats.count;
+      return () => window.clearTimeout(t);
+    }
+    prevCountRef.current = cartStats.count;
+  }, [cartStats.count]);
 
   const handleNav = (id) => {
     navigate(id);
@@ -53,7 +66,7 @@ export function Header() {
           <button
             type="button"
             id="header-cart-btn"
-            className="header-cart-btn"
+            className={`header-cart-btn ${cartBump ? 'cart-bump' : ''}`}
             onClick={() => setIsCartOpen(true)}
             aria-label={`Открыть корзину, товаров: ${cartStats.count}`}
           >
